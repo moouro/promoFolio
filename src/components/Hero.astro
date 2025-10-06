@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import profileImage from "../assets/gemini.png";
+import { Icon } from "astro-icon/components";
+---
+
+<div class="container">
+  <div class="profile">
+    <Image
+      src={profileImage}
+      alt="Profile Image"
+      format="avif"
+      class={"profileImage"}
+      loading={"eager"}
+    />
+    <h1>Marina Oliveira</h1>
+    <p>Desenvolvedora Frontend & UI Designer</p>
+    <div class="social-links">
+      <a href="#">
+        <Icon name="twitter" class={"twitter-icon"} />
+      </a>
+      <a href="#">
+        <Icon name="github" class={"github-icon"} />
+      </a>
+    </div>
+  </div>
+
+  <style>
+    .profile {
+      margin-top: 2rem;
+      display: grid;
+      grid-template-rows: 1fr;
+      gap: 0.5rem;
+    }
+
+    .profileImage {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .profile h1 {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+    .profile p {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      line-height: 20px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .github-icon,
+    .twitter-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--foreground);
+
+      transition: color 0.3s;
+    }
+
+    .github-icon:hover,
+    .twitter-icon:hover {
+      color: var(--primary);
+    }
+  </style>
+</div>
