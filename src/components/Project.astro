@@ -1,0 +1,98 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+<div class="project-card">
+  <a href="#" class="card-info">
+    <div class="icon">
+      <Icon name={"airbnb"} />
+    </div>
+    <div class="card-text">
+      <h3>Redesign do site Airbnb</h3>
+      <p>
+        Um redesign completo do site Airbnb focado em melhorar a experiência do
+        usuário e a interface visual, utilizando React e Tailwind CSS.
+      </p>
+    </div>
+  </a>
+
+  <a href="#" class="card-info">
+    <div class="icon">
+      <Icon name={"aisecurity"} />
+    </div>
+    <div class="card-text">
+      <h3>App de segurança com IA integrada</h3>
+      <p>
+        Desenvolvimento de um aplicativo móvel que utiliza inteligência
+        artificial para monitoramento e alertas de segurança em tempo real.
+      </p>
+    </div>
+  </a>
+
+  <a href="#" class="card-info">
+    <div class="icon">
+      <Icon name={"aiview"} />
+    </div>
+    <div class="card-text">
+      <h3>Privacidade com IA</h3>
+      <p>
+        Projeto focado em soluções de privacidade digital utilizando técnicas de
+        inteligência artificial para proteger dados pessoais online.
+      </p>
+    </div>
+  </a>
+  <style>
+    .project-card {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding: 1.5rem;
+    }
+
+    .card-info {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    .card-info:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .card-text h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .card-text p {
+      font-size: 0.875rem;
+      margin-top: 0.5rem;
+      line-height: 1.75;
+      letter-spacing: 0.015em;
+      color: #bbbbbb;
+    }
+
+    .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--foreground);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+    }
+
+    .icon :global(svg) {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+  </style>
+</div>

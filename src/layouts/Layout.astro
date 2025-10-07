@@ -25,10 +25,19 @@ const { title } = Astro.props;
 <style is:global>
   :root {
     --background: #121214;
-    --foreground: #ffffff;
-    --secondary: #888888;
-    --primary: #ff6f61;
+    --foreground: #e1e1e6;
+    --primary: #5b9fff;
+    --secondary: #a8a8b3;
   }
+
+  @font-face {
+    font-family: "Paper Mono";
+    src: url(/fonts/PaperMono-Regular.ttf) format("ttf");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
   *,
   *::before,
   *::after {
@@ -50,7 +59,7 @@ const { title } = Astro.props;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    font-family: system-ui, sans-serif;
+    font-family: "Paper Mono", monospace;
     font-weight: normal;
     font-size: 1rem;
     background-color: var(--background);
@@ -94,7 +103,10 @@ const { title } = Astro.props;
   h6 {
     text-wrap: balance;
   }
-
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
   .main-layout {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -103,7 +115,7 @@ const { title } = Astro.props;
   }
 
   .container {
-    width: min(100% - 2rem, 80ch);
+    width: min(100% - 1rem, 90ch);
     margin-inline: auto;
   }
 </style>

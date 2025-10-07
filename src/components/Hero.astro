@@ -6,70 +6,171 @@ import { Icon } from "astro-icon/components";
 
 <div class="container">
   <div class="profile">
-    <Image
-      src={profileImage}
-      alt="Profile Image"
-      format="avif"
-      class={"profileImage"}
-      loading={"eager"}
-    />
-    <h1>Marina Oliveira</h1>
-    <p>Desenvolvedora Frontend & UI Designer</p>
+    <div class="profile-header">
+      <Image
+        src={profileImage}
+        alt="Profile Image"
+        format="avif"
+        class="profileImage"
+        loading="eager"
+      />
+      <div class="profile-info">
+        <h1>Marina Oliveira</h1>
+        <p class="role">Desenvolvedora Frontend & UI Designer</p>
+      </div>
+    </div>
+
     <div class="social-links">
-      <a href="#">
-        <Icon name="twitter" class={"twitter-icon"} />
+      <a href="#" class="social-link" aria-label="Twitter">
+        <Icon name="twitter" />
       </a>
-      <a href="#">
-        <Icon name="github" class={"github-icon"} />
+      <a href="#" class="social-link" aria-label="GitHub">
+        <Icon name="github" />
       </a>
     </div>
   </div>
+</div>
 
-  <style>
+<style>
+  .profile {
+    margin-top: 3rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  /* Header com imagem e info lado a lado */
+  .profile-header {
+    display: grid;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .profileImage {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .profileImage:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 111, 97, 0.2);
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .profile h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    font-size: 1rem;
+    color: var(--secondary);
+    line-height: 1.5;
+    margin: 0;
+    font-weight: 400;
+  }
+
+  /* Social Links com estilo moderno */
+  .social-links {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--foreground);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+  }
+
+  .social-link:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 12px var(--primary);
+  }
+
+  .social-link:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .social-link :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Responsividade */
+  @media screen and (max-width: 640px) {
     .profile {
       margin-top: 2rem;
-      display: grid;
-      grid-template-rows: 1fr;
-      gap: 0.5rem;
+    }
+
+    .profile-header {
+      gap: 1rem;
     }
 
     .profileImage {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 1rem;
+      width: 64px;
+      height: 64px;
     }
 
     .profile h1 {
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 20px;
+      font-size: 1.5rem;
     }
 
-    .profile p {
+    .role {
       font-size: 0.875rem;
-      color: var(--secondary);
-      line-height: 20px;
     }
 
-    .social-links {
-      display: flex;
-      gap: 1rem;
-      margin-top: 0.5rem;
+    .social-link {
+      width: 36px;
+      height: 36px;
     }
-    .github-icon,
-    .twitter-icon {
+
+    .social-link :global(svg) {
       width: 18px;
       height: 18px;
-      color: var(--foreground);
+    }
+  }
 
-      transition: color 0.3s;
+  @media screen and (min-width: 768px) {
+    .profile-header {
+      gap: 1.5rem;
     }
 
-    .github-icon:hover,
-    .twitter-icon:hover {
-      color: var(--primary);
+    .profileImage {
+      width: 96px;
+      height: 96px;
     }
-  </style>
-</div>
+
+    .profile h1 {
+      font-size: 2.5rem;
+    }
+
+    .role {
+      font-size: 1.125rem;
+    }
+  }
+</style>
